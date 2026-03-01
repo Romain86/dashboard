@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dashboard-shell-v4';
+const CACHE_NAME = 'dashboard-shell-v6';
 
 const SHELL_ASSETS = [
     '/',
@@ -63,6 +63,12 @@ self.addEventListener('fetch', event => {
                 })
             )
         );
+        return;
+    }
+
+    // Widget config.json : network-only (pas de cache, toujours frais)
+    if (url.pathname.startsWith('/widgets/') && url.pathname.endsWith('config.json')) {
+        event.respondWith(fetch(event.request));
         return;
     }
 

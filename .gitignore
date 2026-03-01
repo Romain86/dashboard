@@ -7,6 +7,7 @@ data/
 # Clés API / fichiers secrets
 .env
 secrets.php
+client_secret.json
 
 # OS
 .DS_Store

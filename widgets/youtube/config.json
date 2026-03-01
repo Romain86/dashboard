@@ -7,6 +7,7 @@
     "params": [
         { "key": "client_id", "label": "Client ID (Google Cloud)", "type": "text", "required": true },
         { "key": "client_secret", "label": "Client Secret", "type": "password", "required": true },
+        { "key": "refresh_token", "label": "Refresh Token (OAuth2 Playground)", "type": "password", "required": true },
         {
             "key": "max_videos",
             "label": "Nombre de vidéos",
