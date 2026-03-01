@@ -224,3 +224,32 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 - Les clés API et tokens sont stockés en base SQLite (table `widget_settings`), jamais en dur dans le code
 - Le cache est basé sur fichiers JSON dans `data/cache/`, TTL défini par `refresh_interval` dans config.json
 - Cache key inclut les coords GPS arrondies à 0.01° quand elles sont présentes
+
+## Widgets en cours de planification
+
+### Widget : To-do list
+- Stockage local SQLite (pas d'API externe)
+- Utilise la table existante via `core/Database.php`
+- Nécessite un fichier `mutate.php` pour les actions CRUD (ajout, completion, suppression)
+- Refresh interval : manuel (pas de cache nécessaire)
+
+### Widget : MAJ PC (Windows Updates)
+Objectif : afficher les mises à jour disponibles sur le PC (apps, drivers, BIOS).
+
+**Apps et drivers (WinGet)**
+- Appel via `shell_exec('winget upgrade --include-unknown 2>&1')`
+- Parser la sortie texte ligne par ligne
+- Attention : PHP doit tourner sous le compte utilisateur Windows (OK avec Laravel Herd)
+
+**BIOS et firmware (API HP)**
+- Machine : HP Omen 45L
+- Récupérer le numéro de produit HP via WMI :
+```powershell
+  (Get-WmiObject -Namespace root/cimv2 -Class Win32_ComputerSystemProduct).Name
+```
+- Appel API HP :
+```
+  https://h20614.www2.hp.com/ediags/gmd/v1/api/Drivers?ProductNumber={PN}&OSCode=W11X64
+```
+- Retourne un JSON avec drivers et BIOS disponibles + versions
+- Comparer avec la version BIOS actuelle via `Win32_BIOS`
