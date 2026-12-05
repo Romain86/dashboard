@@ -96,7 +96,17 @@ try {
 
             foreach ($input as $key => $value) {
                 // Espaces parasites d'un copier-coller (Client ID, clés API...) : jamais voulus
-                $db->setSetting($widgetId, $key, is_string($value) ? trim($value) : $value);
+                $value = is_string($value) ? trim($value) : $value;
+
+                // Nouveau refresh_token (Gmail, YouTube, Google Agenda) : l'access_token gardé
+                // en base vient de l'ancien (droits éventuellement différents), on l'oublie
+                // pour que le widget en redemande un tout de suite.
+                if ($key === 'refresh_token' && $value !== ($db->getSetting($widgetId, 'refresh_token') ?? '')) {
+                    $db->setSetting($widgetId, 'access_token', '');
+                    $db->setSetting($widgetId, 'access_token_expires_at', '0');
+                }
+
+                $db->setSetting($widgetId, $key, $value);
             }
 
             // Vider toutes les variantes de cache (y compris les clés avec coordonnées GPS)
