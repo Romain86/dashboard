@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dashboard-shell-v6';
+const CACHE_NAME = 'dashboard-shell-v7';
 
 const SHELL_ASSETS = [
     '/',
@@ -98,6 +98,14 @@ self.addEventListener('fetch', event => {
                 });
             })
         );
+        return;
+    }
+
+    // Pages PHP des widgets (connexions OAuth : oauth.php, auth.php, callback.php) :
+    // le service worker les laisse passer, sans cache, sinon il rejoue d'anciennes
+    // redirections (ignoreSearch) et crée une boucle de connexions.
+    if (url.origin === self.location.origin
+        && url.pathname.startsWith('/widgets/') && url.pathname.endsWith('.php')) {
         return;
     }
 

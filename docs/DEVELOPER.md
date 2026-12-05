@@ -1168,6 +1168,7 @@ Accessible via le Config Panel (boutons Exporter / Importer).
 | `/api/*` | Network-only | JSON `{success: false, error: "Hors ligne"}` |
 | `/widgets/*.js` | Network-first | Cache |
 | Google Fonts | Cache-first | Network |
+| `/widgets/*.php` (OAuth) | Non interceptée (navigateur) | — |
 | Assets shell (CSS, JS) | Stale-while-revalidate | `offline.html` |
 
 Pour déployer une nouvelle version des assets, incrémenter `CACHE_NAME` dans `service-worker.js` (ex: `dashboard-shell-v1` → `v2`).

@@ -212,7 +212,7 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 
 ### PWA
 - `manifest.json` : standalone, thème violet (#7c6af7), fond sombre (#0f0f13)
-- `service-worker.js` : stale-while-revalidate pour assets, network-only pour API
+- `service-worker.js` : stale-while-revalidate pour assets, network-only pour API, pages PHP des widgets (OAuth) jamais interceptées
 - `offline.html` : page hors-ligne
 
 ---
