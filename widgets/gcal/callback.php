@@ -3,7 +3,7 @@
 /**
  * Reçoit le code OAuth de Google, l'échange contre les tokens
  * et stocke le refresh_token en base.
- * URL : https://dashboard.test/widgets/gcal/callback.php
+ * URL : <URL du dashboard>/widgets/gcal/callback.php
  */
 
 require_once __DIR__ . '/../../config.php';
@@ -18,8 +18,7 @@ if (!$code) {
     die('<p style="font-family:sans-serif;color:red">Erreur OAuth : ' . htmlspecialchars($error) . '</p>');
 }
 
-$redirectUri = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http')
-    . '://' . $_SERVER['HTTP_HOST'] . '/widgets/gcal/callback.php';
+$redirectUri = app_base_url() . '/widgets/gcal/callback.php';
 
 // Échange du code contre les tokens
 $ctx = stream_context_create(['http' => [

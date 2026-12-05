@@ -224,6 +224,7 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 - Les clés API et tokens sont stockés en base SQLite (table `widget_settings`), jamais en dur dans le code
 - Le cache est basé sur fichiers JSON dans `data/cache/`, TTL défini par `refresh_interval` dans config.json
 - Cache key inclut les coords GPS arrondies à 0.01° quand elles sont présentes
+- Les adresses de retour OAuth (Spotify, Twitch, Google Agenda) passent par `app_base_url()` (config.php), jamais par `$_SERVER['HTTP_HOST']` directement. Derrière un proxy (`tailscale serve`), définir `SetEnv DASHBOARD_BASE_URL https://<machine>.<tailnet>.ts.net` dans le vhost Apache ; à défaut, les en-têtes `X-Forwarded-*` sont lus pour les requêtes venant de 127.0.0.1
 
 ## Widgets en cours de planification
 
