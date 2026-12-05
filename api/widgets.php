@@ -95,7 +95,8 @@ try {
             $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
             foreach ($input as $key => $value) {
-                $db->setSetting($widgetId, $key, $value);
+                // Espaces parasites d'un copier-coller (Client ID, clés API...) : jamais voulus
+                $db->setSetting($widgetId, $key, is_string($value) ? trim($value) : $value);
             }
 
             // Vider toutes les variantes de cache (y compris les clés avec coordonnées GPS)
