@@ -3,7 +3,7 @@
 /**
  * Reçoit le code OAuth de Google, l'échange contre les tokens
  * et stocke le refresh_token en base.
- * URL : https://dashboard.test/widgets/youtube/callback.php
+ * URL : <URL du dashboard>/widgets/youtube/callback.php
  */
 
 require_once __DIR__ . '/../../config.php';
@@ -18,7 +18,7 @@ if (!$code) {
     die('<p style="font-family:sans-serif;color:red">Erreur OAuth : ' . htmlspecialchars($error) . '</p>');
 }
 
-$redirectUri = 'https://developers.google.com/oauthplayground';
+$redirectUri = app_base_url() . '/widgets/youtube/callback.php';
 
 // Échange du code contre les tokens
 $ctx = stream_context_create(['http' => [
