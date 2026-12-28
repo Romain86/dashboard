@@ -2,7 +2,7 @@
 
 /**
  * Redirige vers Google OAuth pour autoriser l'accès aux abonnements YouTube.
- * URL : https://dashboard.test/widgets/youtube/auth.php
+ * URL : <URL du dashboard>/widgets/youtube/auth.php
  */
 
 require_once __DIR__ . '/../../config.php';
@@ -15,7 +15,7 @@ if (!$clientId || !$clientSecret) {
     die('<p style="font-family:sans-serif;color:red">Configurez d\'abord le widget (Client ID + Client Secret) depuis le dashboard.</p>');
 }
 
-$redirectUri = 'https://developers.google.com/oauthplayground';
+$redirectUri = app_base_url() . '/widgets/youtube/callback.php';
 
 $params = http_build_query([
     'client_id'     => $clientId,

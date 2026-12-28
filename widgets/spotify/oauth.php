@@ -4,7 +4,7 @@
  * Spotify OAuth2 — Page d'autorisation
  *
  * Visiter une seule fois pour connecter son compte Spotify :
- *   https://dashboard.test/widgets/spotify/oauth.php
+ *   <URL du dashboard>/widgets/spotify/oauth.php
  *
  * Prérequis : configurer Client ID + Secret via le modal settings du widget,
  * et ajouter l'URL de callback dans le Dashboard Spotify.
@@ -16,8 +16,7 @@ $db           = Database::getInstance();
 $clientId     = $db->getSetting('spotify', 'client_id');
 $clientSecret = $db->getSetting('spotify', 'client_secret');
 
-$protocol    = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$redirectUri = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/widgets/spotify/oauth.php';
+$redirectUri = app_base_url() . '/widgets/spotify/oauth.php';
 $scopes      = 'user-read-currently-playing user-read-recently-played user-top-read user-read-playback-state user-modify-playback-state';
 
 // -------------------------------------------------------

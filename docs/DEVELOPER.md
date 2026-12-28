@@ -872,13 +872,15 @@ switch ($action) {
 6. Tokens stockés en SQLite → cache vidé → redirect vers /
 ```
 
-### Variante Google (Calendar, YouTube)
+### Variante Google (Calendar, YouTube, Gmail)
 
-Le domaine `.test` n'est pas accepté par Google. Solution : **Google OAuth Playground**.
+1. Clic "Connecter mon compte" → `widgets/{id}/auth.php` redirige vers Google
+2. Google revient sur `widgets/{id}/callback.php`, qui échange le code et stocke les tokens
+3. Redirect URI à déclarer dans le client Google Cloud = `<URL du dashboard>/widgets/{id}/callback.php` (voir `app_base_url()`)
 
-1. Redirect URI = `https://developers.google.com/oauthplayground`
-2. L'utilisateur récupère manuellement le refresh_token via OAuth Playground
-3. Le refresh_token est sauvegardé dans le panneau de configuration
+Le projet Google doit être publié (« En production ») : en mode Test, les refresh_token expirent au bout de 7 jours.
+
+**Sous Herd** : Google n'accepte pas le domaine `.test`. Il faut alors récupérer le refresh_token à la main via OAuth Playground (redirect URI = `https://developers.google.com/oauthplayground`) et le coller dans les paramètres du widget.
 
 ### Rafraîchissement automatique des tokens
 
@@ -906,8 +908,8 @@ if (needsRefresh($data)) {
 |----------|-------------|-------------|-------------|
 | **Spotify** | Basic (base64 id:secret) | `user-read-currently-playing`, `user-modify-playback-state`, `user-read-playback-state` | Refresh token stable, controles playback via `mutate.php` |
 | **Twitch** | Client-ID header | `user:read:follows` | Stocke user_id et user_name |
-| **Google Calendar** | Basic (base64 id:secret) | `calendar.readonly` | Via OAuth Playground |
-| **YouTube** | POST form body | `youtube.readonly` | Via OAuth Playground, filtre Shorts |
+| **Google Calendar** | Basic (base64 id:secret) | `calendar.readonly` | `auth.php` + `callback.php` |
+| **YouTube** | POST form body | `youtube.readonly` | `auth.php` + `callback.php`, filtre Shorts |
 
 ---
 
@@ -1168,6 +1170,7 @@ Accessible via le Config Panel (boutons Exporter / Importer).
 | `/api/*` | Network-only | JSON `{success: false, error: "Hors ligne"}` |
 | `/widgets/*.js` | Network-first | Cache |
 | Google Fonts | Cache-first | Network |
+| `/widgets/*.php` (OAuth) | Non interceptée (navigateur) | — |
 | Assets shell (CSS, JS) | Stale-while-revalidate | `offline.html` |
 
 Pour déployer une nouvelle version des assets, incrémenter `CACHE_NAME` dans `service-worker.js` (ex: `dashboard-shell-v1` → `v2`).
@@ -1248,9 +1251,9 @@ return ['name' => $player['personaname'], 'avatar' => $player['avatarfull'], ...
 
 `widgets/parcels/api.php` lit `tracking_list` depuis SQLite. `widgets/parcels/mutate.php` gère add/remove/status. Détection automatique du transporteur par regex sur le numéro de suivi.
 
-### Widget OAuth2 via Google Playground — YouTube
+### Widget OAuth2 Google — YouTube
 
-Redirect URI = `https://developers.google.com/oauthplayground`. Filtre automatique des Shorts (durée < 3min). Limite à 25 chaînes pour éviter le timeout de 30s.
+Redirect URI = `<URL du dashboard>/widgets/youtube/callback.php`. Filtre automatique des Shorts (durée < 3min). Limite à 25 chaînes pour éviter le timeout de 30s.
 
 ### Widget local sans API externe — Phone
 

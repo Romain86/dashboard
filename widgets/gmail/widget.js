@@ -3,13 +3,14 @@ window.DashboardWidgets = window.DashboardWidgets || {};
 window.DashboardWidgets.gmail = {
 
     _APPS: {
+        thunderbird:  { label: 'Thunderbird',  url: 'thunderbird://' },
         outlook:     { label: 'Outlook',      url: 'ms-outlook://emails/' },
         outlook_web: { label: 'Outlook Web',  url: 'https://outlook.live.com/mail/' },
         gmail:       { label: 'Gmail',        url: 'https://mail.google.com' },
     },
 
     _getApp() {
-        return localStorage.getItem('gmail-widget-app') || 'outlook';
+        return localStorage.getItem('gmail-widget-app') || 'thunderbird';
     },
 
     _setApp(key) {
@@ -37,7 +38,7 @@ window.DashboardWidgets.gmail = {
         }
 
         const currentApp = this._getApp();
-        const app = this._APPS[currentApp] || this._APPS.outlook;
+        const app = this._APPS[currentApp] || this._APPS.thunderbird;
 
         container.innerHTML = `
             <div class="gm-header-bar">

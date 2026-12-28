@@ -156,20 +156,20 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 | Steam | Steam Web API | API Key | 5 min |
 | Twitch | Twitch Helix API | OAuth2 | 1 min |
 | GitHub | GitHub REST API | Token | 5 min |
-| Google Calendar | Google Calendar API | OAuth2 (OAuth Playground) | 5 min |
+| Google Calendar | Google Calendar API | OAuth2 | 5 min |
 | TMDB | TMDB API | API Key | 1h |
 | RSS | Flux RSS directs | — | 30 min |
 | Countdown | — | — | 1h |
 | Tablatures | — | — | 1h |
 | Studio 17 | — (calcul local) | — | 1h |
-| YouTube | YouTube Data API v3 | OAuth2 (OAuth Playground) | 10 min |
+| YouTube | YouTube Data API v3 | OAuth2 | 10 min |
 | Colis | — (suivi local) | — | 1h |
 | Phone | Phone Link (SQLite locale) | — | 2 min |
 
 ### Notes spécifiques
 
 - **Météo** : Inclut la qualité de l'air (AQI) via l'API Air Pollution (gratuite, même clé).
-- **YouTube** : OAuth2 via Google OAuth Playground. Filtre automatique des Shorts (durée < 3min). Limite à 25 chaînes.
+- **YouTube** : Filtre automatique des Shorts (durée < 3min). Limite à 25 chaînes.
 - **Colis** : Pas d'API externe. Détection automatique du transporteur par regex. Liens directs de suivi.
 - **Spotify** : Controles playback (play/pause, next, previous, restart, shuffle) via `mutate.php`. Scopes : `user-modify-playback-state`, `user-read-playback-state`. Refresh silencieux apres action (pas de skeleton). Boutons prev/next disabled selon `actions.disallows` de l'API.
 - **Twitch** : Émet des notifications (`_notifications`) quand un stream passe en live.
@@ -212,7 +212,7 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 
 ### PWA
 - `manifest.json` : standalone, thème violet (#7c6af7), fond sombre (#0f0f13)
-- `service-worker.js` : stale-while-revalidate pour assets, network-only pour API
+- `service-worker.js` : stale-while-revalidate pour assets, network-only pour API, pages PHP des widgets (OAuth) jamais interceptées
 - `offline.html` : page hors-ligne
 
 ---
@@ -224,6 +224,7 @@ Enregistre un renderer : `window.DashboardWidgets['{id}'] = { render(data, conta
 - Les clés API et tokens sont stockés en base SQLite (table `widget_settings`), jamais en dur dans le code
 - Le cache est basé sur fichiers JSON dans `data/cache/`, TTL défini par `refresh_interval` dans config.json
 - Cache key inclut les coords GPS arrondies à 0.01° quand elles sont présentes
+- Les adresses de retour OAuth (Spotify, Twitch, Google Agenda, YouTube, Gmail) passent par `app_base_url()` (config.php), jamais par `$_SERVER['HTTP_HOST']` directement. Derrière un proxy (`tailscale serve`), définir `SetEnv DASHBOARD_BASE_URL https://<machine>.<tailnet>.ts.net` dans le vhost Apache ; à défaut, les en-têtes `X-Forwarded-*` sont lus pour les requêtes venant de 127.0.0.1
 
 ## Widgets en cours de planification
 

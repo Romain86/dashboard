@@ -2,7 +2,7 @@
 
 /**
  * Redirige vers Google OAuth pour autoriser l'accès au Calendar.
- * URL : https://dashboard.test/widgets/gcal/auth.php
+ * URL : <URL du dashboard>/widgets/gcal/auth.php
  */
 
 require_once __DIR__ . '/../../config.php';
@@ -15,8 +15,7 @@ if (!$clientId || !$clientSecret) {
     die('<p style="font-family:sans-serif;color:red">Configurez d\'abord le widget (Client ID + Client Secret) depuis le dashboard.</p>');
 }
 
-$redirectUri = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http')
-    . '://' . $_SERVER['HTTP_HOST'] . '/widgets/gcal/callback.php';
+$redirectUri = app_base_url() . '/widgets/gcal/callback.php';
 
 $params = http_build_query([
     'client_id'     => $clientId,

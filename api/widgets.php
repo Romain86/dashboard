@@ -95,6 +95,17 @@ try {
             $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
             foreach ($input as $key => $value) {
+                // Espaces parasites d'un copier-coller (Client ID, clés API...) : jamais voulus
+                $value = is_string($value) ? trim($value) : $value;
+
+                // Nouveau refresh_token (Gmail, YouTube, Google Agenda) : l'access_token gardé
+                // en base vient de l'ancien (droits éventuellement différents), on l'oublie
+                // pour que le widget en redemande un tout de suite.
+                if ($key === 'refresh_token' && $value !== ($db->getSetting($widgetId, 'refresh_token') ?? '')) {
+                    $db->setSetting($widgetId, 'access_token', '');
+                    $db->setSetting($widgetId, 'access_token_expires_at', '0');
+                }
+
                 $db->setSetting($widgetId, $key, $value);
             }
 

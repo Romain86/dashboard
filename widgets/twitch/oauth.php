@@ -4,7 +4,7 @@
  * Twitch OAuth2 — Page d'autorisation
  *
  * Visiter une seule fois pour connecter son compte Twitch :
- *   https://dashboard.test/widgets/twitch/oauth.php
+ *   <URL du dashboard>/widgets/twitch/oauth.php
  *
  * Prérequis : configurer Client ID + Secret via le modal settings du widget,
  * et ajouter l'URL de callback dans les Redirect URIs de votre app Twitch.
@@ -16,8 +16,7 @@ $db           = Database::getInstance();
 $clientId     = $db->getSetting('twitch', 'client_id');
 $clientSecret = $db->getSetting('twitch', 'client_secret');
 
-$protocol    = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$redirectUri = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/widgets/twitch/oauth.php';
+$redirectUri = app_base_url() . '/widgets/twitch/oauth.php';
 $scope       = 'user:read:follows';
 
 // -------------------------------------------------------
